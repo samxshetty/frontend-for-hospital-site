@@ -1,0 +1,445 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Medical Design System - Professional Hospital Theme
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Medical Background Colors */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    /* Popover System */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Medical Blue Primary */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 55%;
+
+    /* Clean Secondary */
+    --secondary: 210 17% 95%;
+    --secondary-foreground: 215 25% 27%;
+
+    /* Professional Muted */
+    --muted: 210 17% 95%;
+    --muted-foreground: 215 10% 47%;
+
+    /* Medical Green Accent */
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 142 76% 31%;
+
+    /* Medical Red for Urgent */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and Input */
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 217 91% 60%;
+
+    /* Medical Success Green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Medical Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Medical Info */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-medical: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
+
+    /* Shadows */
+    --shadow-medical: 0 4px 20px -2px hsl(var(--primary) / 0.1);
+    --shadow-card: 0 2px 12px -2px hsl(var(--primary) / 0.08);
+    --shadow-card-hover: 0 8px 30px -4px hsl(var(--primary) / 0.15);
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Medical Theme */
+    --background: 215 28% 17%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 28% 19%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 28% 19%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 215 28% 17%;
+    --primary-hover: 217 91% 60%;
+
+    --secondary: 215 25% 25%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 215 25% 25%;
+    --muted-foreground: 215 12% 65%;
+
+    --accent: 142 69% 45%;
+    --accent-foreground: 215 28% 17%;
+    --accent-hover: 142 69% 40%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 215 28% 17%;
+
+    --border: 215 20% 30%;
+    --input: 215 20% 30%;
+    --ring: 217 91% 65%;
+
+    /* Dark Mode Medical Colors */
+    --success: 142 69% 50%;
+    --success-foreground: 215 28% 17%;
+
+    --warning: 38 90% 55%;
+    --warning-foreground: 215 28% 17%;
+
+    --info: 199 89% 55%;
+    --info-foreground: 215 28% 17%;
+
+    /* Dark Gradients */
+    --gradient-medical: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
+
+    /* Dark Shadows */
+    --shadow-medical: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.2);
+    --shadow-card-hover: 0 8px 30px -4px hsl(0 0% 0% / 0.4);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Enhanced Medical Card Animations */
+  .medical-card {
+    @apply bg-card border border-border rounded-xl p-6 transition-all duration-500 ease-out;
+    box-shadow: var(--shadow-card);
+    transform: translateY(0) scale(1);
+  }
+
+  .medical-card:hover {
+    @apply -translate-y-2 scale-105;
+    box-shadow: var(--shadow-card-hover);
+    background: var(--gradient-card);
+  }
+
+  /* Interactive Medical Button Variants */
+  .btn-medical {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    box-shadow: var(--shadow-medical);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-medical::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-medical:hover::before {
+    left: 100%;
+  }
+
+  .btn-medical:hover {
+    @apply bg-primary/90 -translate-y-1 scale-105;
+    box-shadow: 0 8px 25px -8px hsl(var(--primary) / 0.4);
+  }
+
+  .btn-medical:active {
+    @apply scale-95;
+  }
+
+  .btn-success {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-success:hover::before {
+    left: 100%;
+  }
+
+  .btn-success:hover {
+    @apply bg-accent/90 -translate-y-1 scale-105;
+    box-shadow: 0 8px 25px -8px hsl(var(--accent) / 0.4);
+  }
+
+  /* Interactive Icons */
+  .icon-interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .icon-interactive:hover {
+    @apply scale-110 rotate-12;
+    filter: drop-shadow(0 4px 8px hsl(var(--primary) / 0.3));
+  }
+
+  .icon-bounce {
+    animation: bounce 2s infinite;
+  }
+
+  .icon-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .icon-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Navigation Link Animations */
+  .nav-link {
+    @apply relative transition-all duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 50%;
+    background: hsl(var(--primary));
+    transition: all 0.3s ease-out;
+    transform: translateX(-50%);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-link:hover {
+    @apply text-primary scale-105;
+  }
+
+  /* Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Medical Form Styling */
+  .medical-form {
+    @apply bg-card border border-border rounded-xl p-8 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .medical-form:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Enhanced Animations */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .fade-in-delay {
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  /* Notification Badge Animation */
+  .notification-badge {
+    animation: notification-pulse 2s infinite;
+  }
+
+  /* Loading Spinner */
+  .loading-spinner {
+    @apply w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@layer utilities {
+  /* Enhanced Animation Keyframes */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .7;
+    }
+  }
+
+  @keyframes notification-pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Medical Gradient Text */
+  .text-gradient-medical {
+    background: var(--gradient-medical);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Interactive Utilities */
+  .interactive-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:-translate-y-1;
+  }
+
+  .glow-effect {
+    filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.5));
+  }
+}
